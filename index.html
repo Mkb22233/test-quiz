@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="or">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSC Probability Master Quiz</title>
+  <title>SSC ସମ୍ଭାବ୍ୟତା (Probability) ମାଷ୍ଟର କୁଇଜ୍</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Oriya:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-grad-1: #0f172a;
       --bg-grad-2: #1e293b;
-      --card: rgba(255, 255, 255, 0.97);
+      --card: rgba(255, 255, 255, 0.98);
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
@@ -27,7 +27,12 @@
       --wrong-text: #991b1b;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Oriya', 'Inter', system-ui, -apple-system, sans-serif;
+    }
 
     body {
       min-height: 100vh;
@@ -44,7 +49,7 @@
 
     .app {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--card);
       border-radius: 22px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
@@ -62,11 +67,11 @@
     .inner { padding: 28px 32px 32px; }
 
     .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .brand-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .brand-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .brand-title { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    .brand-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
     .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
       background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; gap: 5px;
     }
     .pill.timer { background: #fff7ed; color: #c2410c; }
@@ -82,36 +87,36 @@
       display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;
       box-shadow: 0 12px 24px rgba(79, 70, 229, 0.3);
     }
-    .hero h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 520px; margin: 0 auto 22px; line-height: 1.55; }
+    .hero h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 540px; margin: 0 auto 22px; line-height: 1.65; }
 
-    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 500px; margin: 0 auto 24px; text-align: left; }
-    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 520px; margin: 0 auto 24px; text-align: left; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .field select {
       width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border);
-      background: #f8fafc; font-size: 0.92rem; font-weight: 600; color: var(--text); outline: none; cursor: pointer;
+      background: #f8fafc; font-size: 0.94rem; font-weight: 600; color: var(--text); outline: none; cursor: pointer;
     }
 
     .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .meta-chip { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: #f1f5f9; color: #475569; }
+    .meta-chip { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: #f1f5f9; color: #475569; }
     .meta-chip.topic { background: #e0f2fe; color: #0369a1; }
     .meta-chip.auto { background: #fef3c7; color: #92400e; }
 
     .question-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-    .question-text { font-size: 1.12rem; font-weight: 700; line-height: 1.55; color: var(--text); }
+    .question-text { font-size: 1.12rem; font-weight: 700; line-height: 1.68; color: var(--text); }
 
     .options-list { display: grid; gap: 11px; margin-bottom: 18px; }
     .option-btn {
       display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 13px 16px;
       border-radius: 12px; border: 2px solid var(--border); background: #fff; color: var(--text);
-      font-size: 0.96rem; font-weight: 500; cursor: pointer; transition: all 0.16s ease;
+      font-size: 0.98rem; font-weight: 500; cursor: pointer; transition: all 0.16s ease;
     }
     .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
     .opt-key {
-      width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: #f1f5f9; color: #475569;
-      font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px; background: #f1f5f9; color: #475569;
+      font-weight: 800; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center;
     }
-    .option-btn.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); font-weight: 600; }
+    .option-btn.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); font-weight: 700; }
     .option-btn.correct .opt-key { background: var(--correct-border); color: #fff; }
     .option-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
     .option-btn.wrong .opt-key { background: var(--wrong-border); color: #fff; }
@@ -119,14 +124,14 @@
 
     .solution-box {
       background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid var(--accent);
-      border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; font-size: 0.93rem; line-height: 1.58; display: none;
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; font-size: 0.95rem; line-height: 1.65; display: none;
     }
     .solution-answer { font-weight: 700; color: #0c4a6e; margin-bottom: 6px; }
     .solution-detail { color: #1e293b; }
 
     .btn {
       background: linear-gradient(135deg, #4f46e5, #4338ca); color: #fff; border: none; padding: 12px 22px;
-      border-radius: 11px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      border-radius: 11px; font-size: 0.96rem; font-weight: 700; cursor: pointer;
       box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25); transition: transform 0.14s ease;
     }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
@@ -134,7 +139,7 @@
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); box-shadow: none; }
 
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    .hint-text { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .hint-text { font-size: 0.88rem; color: var(--muted); font-weight: 500; }
 
     .result-head { text-align: center; padding: 10px 0 22px; }
     .score-ring {
@@ -143,20 +148,20 @@
       background: conic-gradient(#10b981 var(--pct, 0%), #e2e8f0 0%); position: relative;
     }
     .score-ring::before { content: ""; position: absolute; inset: 12px; background: #fff; border-radius: 50%; }
-    .score-ring-val { position: relative; font-size: 1.75rem; font-weight: 800; color: var(--text); }
-    .score-ring-sub { position: relative; font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .score-ring-val { position: relative; font-size: 1.7rem; font-weight: 800; color: var(--text); font-family: 'Inter', sans-serif; }
+    .score-ring-sub { position: relative; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 24px; }
     .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
-    .stat-num { font-size: 1.25rem; font-weight: 800; }
-    .stat-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .stat-num { font-size: 1.25rem; font-weight: 800; font-family: 'Inter', sans-serif; }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
     .review-list { max-height: 320px; overflow-y: auto; display: grid; gap: 10px; margin-top: 16px; padding-right: 4px; }
-    .review-item { border: 1px solid var(--border); border-left: 4px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; background: #fff; }
+    .review-item { border: 1px solid var(--border); border-left: 4px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; background: #fff; line-height: 1.55; }
     .review-item.ok { border-left-color: #10b981; }
     .review-item.bad { border-left-color: #ef4444; }
     .review-q { font-weight: 700; margin-bottom: 4px; }
-    .review-a { color: var(--muted); font-size: 0.83rem; }
+    .review-a { color: var(--muted); font-size: 0.84rem; }
 
     @media (max-width: 560px) {
       .inner { padding: 20px 18px 24px; }
@@ -175,28 +180,28 @@
     <div id="startState">
       <div class="hero">
         <div class="hero-icon">🎲</div>
-        <h2>SSC Probability Master Quiz</h2>
-        <p id="bankSummary">53 questions built-in (works offline &amp; on any device). Every question is a 4-option MCQ with step-by-step shortcuts.</p>
+        <h2>SSC ସମ୍ଭାବ୍ୟତା (Probability) ମାଷ୍ଟର କୁଇଜ୍</h2>
+        <p id="bankSummary">ମୋଟ 53ଟି ପ୍ରଶ୍ନ ଏହି ଫାଇଲ୍‌ରେ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି (ଇଣ୍ଟରନେଟ୍ ବିନା ମଧ୍ୟ ଚାଲିବ)। ପ୍ରତିଥର 20ଟି ପ୍ରଶ୍ନ ଶଫଲ୍ ହୋଇ 4ଟି ବିକଳ୍ପ ଓ ବିସ୍ତୃତ ସମାଧାନ ସହିତ ଆସିବ।</p>
 
         <div class="setup-grid">
           <div class="field">
-            <label for="topicFilter">Topic Filter</label>
+            <label for="topicFilter">ବିଷୟ ଚୟନ କରନ୍ତୁ (Topic)</label>
             <select id="topicFilter">
-              <option value="ALL">All Topics</option>
+              <option value="ALL">ସମସ୍ତ ବିଷୟ (All Topics)</option>
             </select>
           </div>
           <div class="field">
-            <label for="questionCount">Number of Questions</label>
+            <label for="questionCount">ପ୍ରଶ୍ନ ସଂଖ୍ୟା</label>
             <select id="questionCount">
-              <option value="20" selected>20 Questions (Shuffled)</option>
-              <option value="15">15 Questions</option>
-              <option value="10">10 Questions</option>
-              <option value="ALL">All Matching</option>
+              <option value="20" selected>20ଟି ପ୍ରଶ୍ନ (ଶଫଲ୍)</option>
+              <option value="15">15ଟି ପ୍ରଶ୍ନ</option>
+              <option value="10">10ଟି ପ୍ରଶ୍ନ</option>
+              <option value="ALL">ସମସ୍ତ ପ୍ରଶ୍ନ</option>
             </select>
           </div>
         </div>
 
-        <button id="startBtn" class="btn" style="padding: 13px 32px; font-size: 1rem;">Start Shuffled Quiz →</button>
+        <button id="startBtn" class="btn" style="padding: 13px 32px; font-size: 1rem;">କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ →</button>
       </div>
     </div>
 
@@ -204,12 +209,12 @@
     <div id="quizState" style="display: none;">
       <div class="brand-row">
         <div>
-          <div class="brand-title">SSC Probability Quiz</div>
-          <div class="brand-sub" id="qCounterText">Question 1 of 20</div>
+          <div class="brand-title">SSC ସମ୍ଭାବ୍ୟତା କୁଇଜ୍</div>
+          <div class="brand-sub" id="qCounterText">ପ୍ରଶ୍ନ 1 / 20</div>
         </div>
         <div class="pill-group">
           <span class="pill timer" id="timerPill">⏱ 00:00</span>
-          <span class="pill score" id="scorePill">★ Score: 0</span>
+          <span class="pill score" id="scorePill">★ ସ୍କୋର: 0</span>
         </div>
       </div>
 
@@ -218,8 +223,8 @@
       </div>
 
       <div class="meta-row">
-        <span class="meta-chip topic" id="topicChip">Topic</span>
-        <span class="meta-chip" id="sourceChip">Source</span>
+        <span class="meta-chip topic" id="topicChip">ବିଷୟ</span>
+        <span class="meta-chip" id="sourceChip">ଉତ୍ସ</span>
         <span class="meta-chip" id="typeChip">MCQ</span>
       </div>
 
@@ -230,13 +235,13 @@
       <div class="options-list" id="optionsList"></div>
 
       <div class="solution-box" id="solutionBox">
-        <div class="solution-answer">Correct Answer: <span id="correctAnsText"></span></div>
-        <div class="solution-detail"><strong>Shortcut / Solution:</strong> <span id="solutionText"></span></div>
+        <div class="solution-answer">ସଠିକ୍ ଉତ୍ତର: <span id="correctAnsText"></span></div>
+        <div class="solution-detail"><strong>ସମାଧାନ / ସର୍ଟକଟ୍:</strong> <span id="solutionText"></span></div>
       </div>
 
       <div class="footer-row">
-        <span class="hint-text" id="hintText">Select an option to continue</span>
-        <button id="nextBtn" class="btn" disabled>Next Question →</button>
+        <span class="hint-text" id="hintText">ଆଗକୁ ବଢ଼ିବା ପାଇଁ ଗୋଟିଏ ବିକଳ୍ପ ଚୟନ କରନ୍ତୁ</span>
+        <button id="nextBtn" class="btn" disabled>ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ →</button>
       </div>
     </div>
 
@@ -245,31 +250,31 @@
       <div class="result-head">
         <div class="score-ring" id="scoreRing">
           <span class="score-ring-val" id="scoreRingVal">0%</span>
-          <span class="score-ring-sub">Accuracy</span>
+          <span class="score-ring-sub">ସଠିକତା</span>
         </div>
-        <h2 style="font-size: 1.55rem; font-weight: 800;" id="resultHeadline">Great effort!</h2>
-        <p style="color: var(--muted); font-size: 0.95rem; margin-top: 4px;" id="resultSub"></p>
+        <h2 style="font-size: 1.5rem; font-weight: 800;" id="resultHeadline">ବହୁତ ଭଲ ପ୍ରୟାସ!</h2>
+        <p style="color: var(--muted); font-size: 0.96rem; margin-top: 4px;" id="resultSub"></p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-num" style="color: #059669;" id="statCorrect">0</div>
-          <div class="stat-lbl">Correct</div>
+          <div class="stat-lbl">ସଠିକ୍</div>
         </div>
         <div class="stat-card">
           <div class="stat-num" style="color: #dc2626;" id="statWrong">0</div>
-          <div class="stat-lbl">Missed</div>
+          <div class="stat-lbl">ଭୁଲ୍</div>
         </div>
         <div class="stat-card">
           <div class="stat-num" style="color: #4f46e5;" id="statTime">00:00</div>
-          <div class="stat-lbl">Time Taken</div>
+          <div class="stat-lbl">ମୋଟ ସମୟ</div>
         </div>
       </div>
 
       <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-        <button id="restartBtn" class="btn">Shuffle New 20 Questions</button>
-        <button id="toggleReviewBtn" class="btn btn-outline">Show Answer Review</button>
-        <button id="backHomeBtn" class="btn btn-outline">Change Topic</button>
+        <button id="restartBtn" class="btn">ନୂଆ 20ଟି ପ୍ରଶ୍ନ ଶଫଲ୍ କରନ୍ତୁ</button>
+        <button id="toggleReviewBtn" class="btn btn-outline">ଉତ୍ତର ସମୀକ୍ଷା ଦେଖନ୍ତୁ</button>
+        <button id="backHomeBtn" class="btn btn-outline">ବିଷୟ ବଦଳାନ୍ତୁ</button>
       </div>
 
       <div class="review-list" id="reviewList" style="display: none;"></div>
@@ -279,61 +284,61 @@
 </div>
 
 <script>
-  // All 53 questions from your Google Sheet embedded directly (no CORS or network issues)
+  // All 53 questions translated into Odia with exact options & solutions from your sheet
   const RAW_BANK = [
-    ["Testbook (SSC CGL)","Balls & Marbles","A bag contains 4 green, 5 blue, 2 red and 3 yellow balls. If eight balls are drawn at random, what is the probability that there are equal number of balls of each colour?","(1) 3/8 (2) 60/1001 (3) 1/1001 (4) 351/738","60/1001 (Option 2)","Total balls = 4+5+2+3 = 14. Drawing 8 balls with equal number of each colour means 2 balls of each of the 4 colours. Favourable = 4C2 × 5C2 × 2C2 × 3C2 = 6 × 10 × 1 × 3 = 180. Total = 14C8 = 14C6 = 3003. Probability = 180/3003 = 60/1001."],
-    ["Testbook (SSC CGL)","Dice","A dice is thrown twice. Then the probability that in at least one of the two throws 4 comes up is _______.","(1) 11/36 (2) 10/36 (3) 12/36 (4) 13/36","11/36 (Option 1)","P(at least one 4) = 1 - P(no 4 in both throws). P(no 4 in one throw) = 5/6. P(no 4 in two throws) = (5/6) × (5/6) = 25/36. Required probability = 1 - 25/36 = 11/36."],
-    ["Testbook (SSC CGL)","Dice","Two dice are tossed once. Then the probability of getting an even number on the first die or a total of 8 is _______.","(1) 5/9 (2) 4/9 (3) 2/9 (4) 7/9","5/9 (Option 1)","Let A = even number on first die: P(A) = 1/2. Let B = sum of 8 = {(6,2),(5,3),(4,4),(3,5),(2,6)}: P(B) = 5/36. A ∩ B = {(6,2),(4,4),(2,6)}: P(A ∩ B) = 3/36 = 1/12. P(A or B) = 1/2 + 5/36 - 1/12 = (18 + 5 - 3)/36 = 20/36 = 5/9."],
-    ["Testbook (SSC CGL)","Balls & Marbles","A basket contains 4 red, 5 black, 3 green, and 4 white marbles. If 2 marbles are drawn at random from the basket, what is the probability that both are green balls?","(1) 13/2 (2) 15/2 (3) 2/3 (4) 1/40","1/40 (Option 4)","Total marbles = 4+5+3+4 = 16. Green marbles = 3. P(both green) = (3/16) × (2/15) = 1/40 (or 3C2 / 16C2 = 3/120 = 1/40)."],
-    ["Testbook (SSC CGL)","Balls & Marbles","A bag contains 4 blue balls, 6 green balls and some red balls. If the probability of getting a blue ball is 2/9 and the probability of getting a green ball is 1/3, the number of red balls is:","(1) 6 (2) 8 (3) 10 (4) 12","8 (Option 2)","P(blue) = 4 / Total = 2/9 => Total balls = (4 × 9)/2 = 18. Green balls = 6. Red balls = 18 - (4 + 6) = 8."],
-    ["Testbook (SSC CGL)","Dice","Two unbiased dice are thrown simultaneously. Find the probability of getting a sum 5.","(1) 1/9 (2) 2/3 (3) 5/9 (4) 6/11","1/9 (Option 1)","Total outcomes = 6^2 = 36. Favourable cases for sum 5: (1,4), (4,1), (2,3), (3,2) = 4 cases. Required probability = 4/36 = 1/9."],
-    ["Testbook (SSC CGL)","Permutations & Combinations","In how many ways can the letters of the word 'CAPITAL' be arranged so that the vowels come together always?","(1) 560 (2) 460 (3) 260 (4) 360","360 (Option 4)","Vowels in CAPITAL = A, I, A (3 letters, with 2 A's). Remaining consonants = C, P, T, L (4 letters). Treating the 3 vowels as 1 unit, total units = 5, arranged in 5! = 120 ways. Vowels arrange among themselves in 3!/2! = 3 ways. Total ways = 3 × 120 = 360."],
-    ["Testbook (SSC CGL)","Permutations & Combinations","Dialing a telephone number, an old person forgets last three digits. Remembering only that these digits are different, he dialed at random. What is the chance that the number dialed is CORRECT?","(1) 1/1000 (2) 1/720 (3) 9/70 (4) 1/7840","1/720 (Option 2)","Total digits = 10 (0 to 9). Filling 3 places with distinct digits: 10C3 × 3! = 10 × 9 × 8 = 720 possible numbers. Probability of dialing the single correct number = 1/720."],
-    ["Testbook (SSC CGL)","Cards","A card is drawn at random from a well shuffled standard deck of 52 cards. What is the probability of getting either a heart or a diamond?","(1) 7/16 (2) 1/2 (3) 3/13 (4) 1/4","1/2 (Option 2)","Hearts = 13, Diamonds = 13, Total cards = 52. Mutually exclusive events: P(Heart or Diamond) = (13 + 13)/52 = 26/52 = 1/2."],
-    ["Testbook (SSC CGL)","Permutations & Combinations","A team of 4 musicians is to be chosen at random out of 3 boys, 2 girls and 4 children. The chance that exactly two of them will be children is:","(1) 10/21 (2) 4/9 (3) 3/43 (4) 1","10/21 (Option 1)","Select 2 children from 4: 4C2 = 6 ways. Select remaining 2 from (3 boys + 2 girls = 5): 5C2 = 10 ways. Total ways to choose 4 from 9: 9C4 = 126. Probability = (6 × 10)/126 = 60/126 = 10/21."],
-    ["Testbook (SSC CGL)","Balls & Marbles","In a box there are 6 blue balls, X red balls and 10 green balls. Probability of choosing one red ball from the given box is 1/3. Find the sum of red and blue balls in the box.","(1) 20 (2) 18 (3) 12 (4) 14","14 (Option 4)","Total balls = 6 + X + 10 = X + 16. P(red) = X / (X + 16) = 1/3 => 3X = X + 16 => 2X = 16 => X = 8. Sum of red and blue balls = 8 + 6 = 14."],
-    ["Testbook (SSC CGL)","Balls & Marbles","A bag contains 4 red, 5 white and 6 black balls. Three balls are drawn WITHOUT replacement. What is the probability that the three drawn balls are black?","(1) 4/91 (2) 2/5 (3) 1/5 (4) 6/91","4/91 (Option 1)","Total balls = 4+5+6 = 15. P(3 black without replacement) = (6/15) × (5/14) × (4/13) = 4/91 (or 6C3 / 15C3 = 20/455 = 4/91)."],
-    ["Testbook (SSC CGL)","Permutations & Combinations","The letters of the word 'article' have been sorted in every possible way. Find the probability of the vowels coming in even places.","(1) 1/35 (2) 2/35 (3) 3/36 (4) 2/34","1/35 (Option 1)","The word 'article' has 7 distinct letters with 3 vowels (a, i, e) and 4 consonants (r, t, c, l). Even positions (2nd, 4th, 6th) = 3 places. Probability = (3! × 4!) / 7! = 1/35."],
-    ["Testbook (SSC CGL)","Numbers & Sets","On selecting a 3 digit number at random, what is the probability of selecting a number which is divisible by both 5 and 9?","(1) 2/15 (2) 1/45 (3) 7/90 (4) 3/45","1/45 (Option 2)","Divisible by both 5 and 9 means divisible by 45. Total 3-digit numbers = 900. 3-digit numbers divisible by 45 = 20. Probability = 20/900 = 1/45."],
-    ["Testbook (SSC CGL)","General / Events","Archers 'A' and 'B' take aim at a target. If the probability of 'A' hitting the target is 90% and of 'B' missing the target is 90%, what is the probability that both 'A' and 'B' miss the target?","(1) 90% (2) 09% (3) 01% (4) 81%","9% (Option 2)","P(A hits) = 90% => P(A misses) = 10% = 1/10. P(B misses) = 90% = 9/10. P(both miss) = (1/10) × (9/10) = 9/100 = 9%."],
-    ["SSC Education","Coins","What is the probability of a head in one toss of a coin?","—","1/2","1 favourable outcome (Head) out of 2 total outcomes (Head, Tail)."],
-    ["SSC Education","Coins","Two coins are tossed. Find P(two heads).","—","1/4","One favourable outcome (HH) out of four total outcomes (HH, HT, TH, TT)."],
-    ["SSC Education","Coins","Two coins are tossed. Find P(at least one head).","—","3/4","Using complement rule: 1 - P(no head) = 1 - 1/4 = 3/4."],
-    ["SSC Education","Dice","A die is thrown. Find P(an even number).","—","1/2","3 even numbers (2, 4, 6) out of 6 total outcomes: 3/6 = 1/2."],
-    ["SSC Education","Dice","A die is thrown. Find P(a number greater than 4).","—","1/3","Numbers greater than 4 are 5 and 6 (2 outcomes out of 6): 2/6 = 1/3."],
-    ["SSC Education","Dice","Two dice are thrown. Find P(sum = 7).","—","1/6","6 favourable ways out of 36 total outcomes: 6/36 = 1/6."],
-    ["SSC Education","Cards","One card is drawn from 52. Find P(a king).","—","1/13","4 kings out of 52 cards: 4/52 = 1/13."],
-    ["SSC Education","Cards","One card is drawn from 52. Find P(a red card).","—","1/2","26 red cards out of 52 cards: 26/52 = 1/2."],
-    ["SSC Education","Cards","One card is drawn from 52. Find P(a face card).","—","3/13","12 face cards (J, Q, K of 4 suits) out of 52 cards: 12/52 = 3/13."],
-    ["SSC Education","General / Events","If P(A) = 0.35, find P(not A).","—","0.65","Complement rule: 1 - 0.35 = 0.65."],
-    ["SSC Education","General / Events","A and B are independent with P(A) = 0.3 and P(B) = 0.4. Find P(A and B).","—","0.12","For independent events: P(A and B) = P(A) × P(B) = 0.3 × 0.4 = 0.12."],
-    ["SSC Education","General / Events","A and B are exclusive with P(A) = 0.2 and P(B) = 0.5. Find P(A or B).","—","0.7","For mutually exclusive events: P(A or B) = P(A) + P(B) = 0.2 + 0.5 = 0.7."],
-    ["SSC Education","Balls & Marbles","A bag has 3 red and 2 blue balls. One ball is drawn. Find P(blue).","—","2/5","2 blue balls out of 5 total balls: 2/5."],
-    ["SSC Education","Balls & Marbles","A bag has 4 red and 6 green balls. Two balls are drawn one by one with replacement. Find P(both red).","—","4/25","With replacement: (4/10) × (4/10) = 16/100 = 4/25."],
-    ["SSC Education","General / Events","Find the probability of a sure event.","—","1","A sure event always happens, so its probability is 1."],
-    ["TrickySSC","Dice","Find the probability of getting a prime number on one die.","—","1/2","Primes on a die are 2, 3, 5 (3 outcomes out of 6): 3/6 = 1/2."],
-    ["TrickySSC","Dice","Two dice are thrown. Find the probability of getting a sum of 8.","—","5/36","Favourable pairs: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 out of 36 outcomes."],
-    ["TrickySSC","Balls & Marbles","A bag has 4 red and 6 blue balls. Two are drawn without replacement. Find P(both red).","—","2/15","Without replacement: (4/10) × (3/9) = 12/90 = 2/15."],
-    ["TrickySSC","Cards","Find the probability of drawing a king or a heart from a standard pack of 52 cards.","—","4/13","P(King or Heart) = 4/52 + 13/52 - 1/52 = 16/52 = 4/13."],
-    ["TrickySSC","Coins","Three coins are tossed. Find P(exactly two heads).","—","3/8","Favourable outcomes: HHT, HTH, THH (3 out of 8 total outcomes) = 3/8."],
-    ["TrickySSC","Dice","Two dice are thrown. Find P(a doublet).","—","1/6","Doublets: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) = 6 out of 36 = 1/6."],
-    ["TrickySSC","General / Events","Find the probability that a leap year has 53 Sundays.","—","2/7","A leap year has 52 full weeks plus 2 extra days. Out of 7 possible consecutive day pairs, 2 pairs contain a Sunday -> 2/7."],
-    ["TrickySSC","Coins","Two coins are tossed. Find P(at least one tail).","—","3/4","Using complement: 1 - P(no tail) = 1 - 1/4 = 3/4."],
-    ["TrickySSC","Cards","A card is drawn from a standard deck. Find P(red ace).","—","1/26","There are 2 red aces (Hearts, Diamonds) out of 52 cards: 2/52 = 1/26."],
-    ["TrickySSC","Balls & Marbles","A bag has 5 red and 3 green balls. One ball is drawn. Find P(green).","—","3/8","3 green balls out of 8 total balls: 3/8."],
-    ["TrickySSC","Dice","Two dice are thrown. Find P(sum 10 or more).","—","1/6","Sums >= 10 are 10, 11, 12: (4,6),(5,5),(6,4),(5,6),(6,5),(6,6) = 6 outcomes out of 36 = 1/6."],
-    ["Abhas Saini Maths (YouTube)","Numbers & Sets","A number is chosen at random from the first 80 natural numbers. Find the probability that it is either a perfect square or divisible by 7.","—","9/40","Perfect squares up to 80: 1 to 64 (8 numbers). Divisible by 7 up to 80: 7 to 77 (11 numbers). Both (49): 1 number. Favourable = 8 + 11 - 1 = 18. Probability = 18/80 = 9/40."],
-    ["Abhas Saini Maths (YouTube)","Dice","Two dice are thrown together. Find the probability that the sum of the numbers on the two dice is greater than 8.","—","5/18","Favourable sums (> 8, i.e., 9, 10, 11, 12) have 4 + 3 + 2 + 1 = 10 outcomes out of 36. Probability = 10/36 = 5/18."],
-    ["Abhas Saini Maths (YouTube)","Dice","Two dice are thrown together. Find the probability that the sum of the numbers on the two dice is greater than 7.","—","5/12","Favourable sums (> 7, i.e., 8, 9, 10, 11, 12) have 5 + 4 + 3 + 2 + 1 = 15 outcomes out of 36. Probability = 15/36 = 5/12."],
-    ["Abhas Saini Maths (YouTube)","General / Events","Two mutually exclusive events A and B have probabilities P(A) = 0.6 and P(B) = 0.3. Find the probability that neither A nor B occurs.","—","0.1","Since A and B are mutually exclusive, P(A ∩ B) = 0. P(A or B) = 0.6 + 0.3 = 0.9. P(neither A nor B) = 1 - 0.9 = 0.1."],
-    ["Abhas Saini Maths (YouTube)","Balls & Marbles","Box A contains 5 red and 4 white balls; Box B contains 3 red and 6 white balls. One ball is drawn from each box. Find the probability that both balls are of the same colour.","—","13/27","P(both red) + P(both white) = (5/9)(3/9) + (4/9)(6/9) = 15/81 + 24/81 = 39/81 = 13/27."],
-    ["Abhas Saini Maths (YouTube)","Dice","Two dice are thrown and both faces appearing on top show odd numbers. Given this, what is the probability that the sum of the numbers on the two faces is 8?","—","2/9","Odd faces on each die: {1, 3, 5}, giving 3 × 3 = 9 possible pairs. Pairs summing to 8: (3,5) and (5,3) = 2 pairs. Probability = 2/9."],
-    ["Abhas Saini Maths (YouTube)","General / Events","Five car accidents occur in a week. Find the probability that all five accidents happen on the same day of the week.","—","1/7^4 (1/2401)","Each accident can occur on any of 7 days: total = 7^5. All 5 on the same day = 7 ways (all Mon, all Tue, ..., all Sun). Probability = 7 / 7^5 = 1/7^4."],
-    ["Abhas Saini Maths (YouTube)","Numbers & Sets","In a Class 11 group of 60 students, 40 take Physics, 17 take Biology, 20 take Chemistry, and 5 take all three subjects. Every student takes at least one subject. Find the probability that a randomly chosen student takes only one subject.","—","4/5 (80%)","Sum of individual counts = 40 + 17 + 20 = 77. Excess over 60 is 17 = (exactly two) + 2×(all three). With all three = 5, exactly two = 17 - 10 = 7. Only one subject = 60 - 5 - 7 = 48. Probability = 48/60 = 4/5 (80%)."],
-    ["Abhas Saini Maths (YouTube)","Dice","A die is thrown twice and a coin is tossed three times. Find the probability of getting 5 on every throw of the die and heads on every toss of the coin.","—","1/288","P(two 5s on die) × P(three heads on coin) = (1/6 × 1/6) × (1/2 × 1/2 × 1/2) = 1/36 × 1/8 = 1/288."],
-    ["Abhas Saini Maths (YouTube)","General / Events","A speaks the truth 5 out of 7 times and B speaks the truth 8 out of 9 times. Find the probability that they contradict each other.","—","1/3","P(A truth, B false) + P(A false, B truth) = (5/7)(1/9) + (2/7)(8/9) = 5/63 + 16/63 = 21/63 = 1/3."],
-    ["Abhas Saini Maths (YouTube)","General / Events","The probabilities of A, B, and C solving a problem are 3/7, 5/9, and 1/5 respectively. Find the probability that the problem is solved.","—","251/315","P(solved) = 1 - P(none solves) = 1 - (4/7)(4/9)(4/5) = 1 - 64/315 = 251/315."],
-    ["Abhas Saini Maths (YouTube)","Numbers & Sets","A number is chosen at random from 1 to 120. Find the probability that it is divisible by 6 or 8, but not by 24.","—","25/120 (5/24)","Divisible by 6: 20 numbers. Divisible by 8: 15 numbers. Divisible by 24 (both 6 and 8): 5 numbers. Divisible by 6 or 8 but not 24 = (20 - 5) + (15 - 5) = 25. Probability = 25/120."]
+    ["Testbook (SSC CGL)","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 4ଟି ସବୁଜ, 5ଟି ନୀଳ, 2ଟି ଲାଲ୍ ଓ 3ଟି ହଳଦିଆ ବଲ୍ ଅଛି। ଯଦି ଯାଦୃଚ୍ଛିକ ଭାବରେ 8ଟି ବଲ୍ ବାହାର କରାଯାଏ, ତେବେ ପ୍ରତ୍ୟେକ ରଙ୍ଗର ସମାନ ସଂଖ୍ୟକ ବଲ୍ ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 3/8 (2) 60/1001 (3) 1/1001 (4) 351/738","60/1001 (ବିକଳ୍ପ 2)","ମୋଟ ବଲ୍ = 4+5+2+3 = 14। ପ୍ରତ୍ୟେକ ରଙ୍ଗର ସମାନ ସଂଖ୍ୟା ଅର୍ଥ 4ଟି ରଙ୍ଗରୁ 2ଟି ଲେଖାଏଁ ବଲ୍ (4C2 × 5C2 × 2C2 × 3C2 = 6 × 10 × 1 × 3 = 180)। ମୋଟ ଉପାୟ = 14C8 = 14C6 = 3003। ସମ୍ଭାବ୍ୟତା = 180/3003 = 60/1001।"],
+    ["Testbook (SSC CGL)","ଲୁଡୁ ଗୋଟି (Dice)","ଗୋଟିଏ ଲୁଡୁ ଗୋଟିକୁ ଦୁଇଥର ଫୋପଡ଼ା ଗଲା। ଦୁଇଟି ଫୋପଡ଼ାରୁ ଅନ୍ତତଃ ଗୋଟିଏ ଥର 4 ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 11/36 (2) 10/36 (3) 12/36 (4) 13/36","11/36 (ବିକଳ୍ପ 1)","P(ଅନ୍ତତଃ ଗୋଟିଏ 4) = 1 - P(କୌଣସିଥର 4 ନଆସିବା) = 1 - (5/6 × 5/6) = 1 - 25/36 = 11/36।"],
+    ["Testbook (SSC CGL)","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟିକୁ ଥରେ ଫୋପଡ଼ା ଗଲା। ପ୍ରଥମ ଗୋଟିରେ ଯୁଗ୍ମ ସଂଖ୍ୟା କିମ୍ବା ଉଭୟର ଯୋଗଫଳ 8 ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 5/9 (2) 4/9 (3) 2/9 (4) 7/9","5/9 (ବିକଳ୍ପ 1)","P(A: ପ୍ରଥମରେ ଯୁଗ୍ମ) = 1/2। P(B: ଯୋଗଫଳ 8) = 5/36। P(A ∩ B) = {(6,2),(4,4),(2,6)} = 3/36 = 1/12। P(A କିମ୍ବା B) = 1/2 + 5/36 - 1/12 = 20/36 = 5/9।"],
+    ["Testbook (SSC CGL)","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଝୁଡ଼ିରେ 4ଟି ଲାଲ୍, 5ଟି କଳା, 3ଟି ସବୁଜ ଓ 4ଟି ଧଳା ମାର୍ବଲ୍ ଅଛି। ଯଦି 2ଟି ମାର୍ବଲ୍ ବାହାର କରାଯାଏ, ତେବେ ଉଭୟ ସବୁଜ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 13/2 (2) 15/2 (3) 2/3 (4) 1/40","1/40 (ବିକଳ୍ପ 4)","ମୋଟ ମାର୍ବଲ୍ = 4+5+3+4 = 16। ସବୁଜ ମାର୍ବଲ୍ = 3। P(ଉଭୟ ସବୁଜ) = (3/16) × (2/15) = 6/240 = 1/40।"],
+    ["Testbook (SSC CGL)","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 4ଟି ନୀଳ, 6ଟି ସବୁଜ ଓ କିଛି ଲାଲ୍ ବଲ୍ ଅଛି। ନୀଳ ବଲ୍ ପାଇବାର ସମ୍ଭାବ୍ୟତା 2/9 ଓ ସବୁଜ ବଲ୍ ପାଇବାର ସମ୍ଭାବ୍ୟତା 1/3 ହେଲେ ଲାଲ୍ ବଲ୍ ସଂଖ୍ୟା କେତେ?","(1) 6 (2) 8 (3) 10 (4) 12","8 (ବିକଳ୍ପ 2)","4 / ମୋଟ = 2/9 ⇒ ମୋଟ ବଲ୍ = 18। ସବୁଜ ବଲ୍ = 6। ତେଣୁ ଲାଲ୍ ବଲ୍ = 18 - (4 + 6) = 8।"],
+    ["Testbook (SSC CGL)","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟିକୁ ଏକସଙ୍ଗେ ଫୋପଡ଼ା ଗଲା। ଯୋଗଫଳ 5 ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 1/9 (2) 2/3 (3) 5/9 (4) 6/11","1/9 (ବିକଳ୍ପ 1)","ମୋଟ ଫଳାଫଳ = 36। ଯୋଗଫଳ 5 ପାଇଁ ଅନୁକୂଳ ଫଳାଫଳ: (1,4), (4,1), (2,3), (3,2) = 4ଟି। ସମ୍ଭାବ୍ୟତା = 4/36 = 1/9।"],
+    ["Testbook (SSC CGL)","ବିନ୍ୟାସ ଓ ସଂଯୋଗ","'CAPITAL' ଶବ୍ଦର ଅକ୍ଷରଗୁଡ଼ିକୁ କେତେ ପ୍ରକାରେ ସଜାଇ ହେବ ଯେପରି ସ୍ୱରବର୍ଣ୍ଣଗୁଡ଼ିକ ସର୍ବଦା ଏକାଠି ରହିବେ?","(1) 560 (2) 460 (3) 260 (4) 360","360 (ବିକଳ୍ପ 4)","ସ୍ୱରବର୍ଣ୍ଣ: A, I, A (1 ଏକକ ଭାବରେ)। ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ: C, P, T, L (4ଟି)। ମୋଟ ଏକକ = 5 → 5! = 120। ସ୍ୱରବର୍ଣ୍ଣଗୁଡ଼ିକର ନିଜସ୍ୱ ବିନ୍ୟାସ = 3!/2! = 3। ମୋଟ ଉପାୟ = 120 × 3 = 360।"],
+    ["Testbook (SSC CGL)","ବିନ୍ୟାସ ଓ ସଂଯୋଗ","ଜଣେ ବୃଦ୍ଧ ବ୍ୟକ୍ତି ଟେଲିଫୋନ୍ ନମ୍ବରର ଶେଷ 3ଟି ଅଙ୍କ ଭୁଲିଗଲେ। ସେଗୁଡ଼ିକ ଭିନ୍ନ ଭିନ୍ନ ଅଙ୍କ ବୋଲି ମନେରଖି ସେ ଯାଦୃଚ୍ଛିକ ଭାବରେ ଡାଏଲ୍ କଲେ। ସଠିକ୍ ନମ୍ବର ଡାଏଲ୍ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 1/1000 (2) 1/720 (3) 9/70 (4) 1/7840","1/720 (ବିକଳ୍ପ 2)","10ଟି ଅଙ୍କରୁ (0–9) 3ଟି ଭିନ୍ନ ଅଙ୍କ ସଜାଇବା ଉପାୟ = 10 × 9 × 8 = 720। ସଠିକ୍ ନମ୍ବର କେବଳ 1ଟି। ସମ୍ଭାବ୍ୟତା = 1/720।"],
+    ["Testbook (SSC CGL)","ତାସ୍ (Cards)","52ଟି ତାସ୍ ପ୍ୟାକେଟ୍‌ରୁ ଗୋଟିଏ ତାସ୍ ବାହାର କଲେ ତାହା ହାର୍ଟ (Heart) କିମ୍ବା ଡାଇମଣ୍ଡ (Diamond) ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 7/16 (2) 1/2 (3) 3/13 (4) 1/4","1/2 (ବିକଳ୍ପ 2)","ହାର୍ଟ = 13, ଡାଇମଣ୍ଡ = 13। ମୋଟ = 52। ସମ୍ଭାବ୍ୟତା = (13 + 13)/52 = 26/52 = 1/2।"],
+    ["Testbook (SSC CGL)","ବିନ୍ୟାସ ଓ ସଂଯୋଗ","3 ଜଣ ବାଳକ, 2 ଜଣ ବାଳିକା ଓ 4 ଜଣ ଶିଶୁଙ୍କ ମଧ୍ୟରୁ 4 ଜଣିଆ ଦଳ ଗଠନ କଲେ, ଠିକ୍ 2 ଜଣ ଶିଶୁ ରହିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 10/21 (2) 4/9 (3) 3/43 (4) 1","10/21 (ବିକଳ୍ପ 1)","4 ଜଣ ଶିଶୁରୁ 2 ଜଣ: 4C2 = 6। ବାକି 5 ଜଣରୁ 2 ଜଣ: 5C2 = 10। ମୋଟ ଉପାୟ: 9C4 = 126। ସମ୍ଭାବ୍ୟତା = (6 × 10)/126 = 60/126 = 10/21।"],
+    ["Testbook (SSC CGL)","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ବାକ୍ସରେ 6ଟି ନୀଳ, Xଟି ଲାଲ୍ ଓ 10ଟି ସବୁଜ ବଲ୍ ଅଛି। ଗୋଟିଏ ଲାଲ୍ ବଲ୍ ପାଇବାର ସମ୍ଭାବ୍ୟତା 1/3 ହେଲେ, ଲାଲ୍ ଓ ନୀଳ ବଲ୍‌ର ଯୋଗଫଳ କେତେ?","(1) 20 (2) 18 (3) 12 (4) 14","14 (ବିକଳ୍ପ 4)","ମୋଟ ବଲ୍ = X + 16। X / (X + 16) = 1/3 ⇒ 3X = X + 16 ⇒ X = 8। ଲାଲ୍ + ନୀଳ = 8 + 6 = 14।"],
+    ["Testbook (SSC CGL)","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 4ଟି ଲାଲ୍, 5ଟି ଧଳା ଓ 6ଟି କଳା ବଲ୍ ଅଛି। ବିନା ପ୍ରତିସ୍ଥାପନରେ (without replacement) 3ଟି ବଲ୍ ବାହାର କଲେ ସବୁଗୁଡ଼ିକ କଳା ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 4/91 (2) 2/5 (3) 1/5 (4) 6/91","4/91 (ବିକଳ୍ପ 1)","ମୋଟ ବଲ୍ = 15। P(3ଟି କଳା) = (6/15) × (5/14) × (4/13) = 4/91।"],
+    ["Testbook (SSC CGL)","ବିନ୍ୟାସ ଓ ସଂଯୋଗ","'article' ଶବ୍ଦର ଅକ୍ଷରଗୁଡ଼ିକୁ ସବୁ ଉପାୟରେ ସଜାଇଲେ, ସ୍ୱରବର୍ଣ୍ଣଗୁଡ଼ିକ ଯୁଗ୍ମ ସ୍ଥାନରେ ରହିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 1/35 (2) 2/35 (3) 3/36 (4) 2/34","1/35 (ବିକଳ୍ପ 1)","7ଟି ଅକ୍ଷର (3ଟି ସ୍ୱରବର୍ଣ୍ଣ: a, i, e ଓ 4ଟି ବ୍ୟଞ୍ଜନ)। ଯୁଗ୍ମ ସ୍ଥାନ (2ୟ, 4ର୍ଥ, 6ଷ୍ଠ) = 3ଟି। ସମ୍ଭାବ୍ୟତା = (3! × 4!) / 7! = 1/35।"],
+    ["Testbook (SSC CGL)","ସଂଖ୍ୟା ଓ ସେଟ୍","ଗୋଟିଏ 3-ଅଙ୍କ ବିଶିଷ୍ଟ ସଂଖ୍ୟା ଯାଦୃଚ୍ଛିକ ଭାବରେ ବାଛିଲେ ତାହା ଉଭୟ 5 ଓ 9 ଦ୍ୱାରା ବିଭାଜ୍ୟ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 2/15 (2) 1/45 (3) 7/90 (4) 3/45","1/45 (ବିକଳ୍ପ 2)","5 ଓ 9 ଦ୍ୱାରା ବିଭାଜ୍ୟ ଅର୍ଥ 45 ଦ୍ୱାରା ବିଭାଜ୍ୟ। ମୋଟ 3-ଅଙ୍କ ବିଶିଷ୍ଟ ସଂଖ୍ୟା = 900। 45 ଦ୍ୱାରା ବିଭାଜ୍ୟ ସଂଖ୍ୟା = 20। ସମ୍ଭାବ୍ୟତା = 20/900 = 1/45।"],
+    ["Testbook (SSC CGL)","ସାଧାରଣ ଘଟଣା","ଧନୁର୍ଦ୍ଧର 'A' ଲକ୍ଷ୍ୟଭେଦ କରିବାର ସମ୍ଭାବ୍ୟତା 90% ଓ 'B' ଲକ୍ଷ୍ୟଚ୍ୟୁତ ହେବାର ସମ୍ଭାବ୍ୟତା 90% ହେଲେ, ଉଭୟ ଲକ୍ଷ୍ୟଚ୍ୟୁତ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","(1) 90% (2) 09% (3) 01% (4) 81%","9% (ବିକଳ୍ପ 2)","P(A ଲକ୍ଷ୍ୟଚ୍ୟୁତ) = 10% = 1/10। P(B ଲକ୍ଷ୍ୟଚ୍ୟୁତ) = 90% = 9/10। P(ଉଭୟ ଲକ୍ଷ୍ୟଚ୍ୟୁତ) = (1/10) × (9/10) = 9/100 = 9%।"],
+    ["SSC Education","ମୁଦ୍ରା (Coins)","ଗୋଟିଏ ମୁଦ୍ରାକୁ ଥରେ ଟସ୍ କଲେ ହେଡ୍ (Head) ପଡ଼ିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/2","ମୋଟ ଫଳାଫଳ 2ଟି (Head, Tail), ଅନୁକୂଳ 1ଟି ⇒ 1/2।"],
+    ["SSC Education","ମୁଦ୍ରା (Coins)","ଦୁଇଟି ମୁଦ୍ରାକୁ ଏକସଙ୍ଗେ ଟସ୍ କଲେ ଦୁଇଟିଯାକ ହେଡ୍ (HH) ପଡ଼ିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/4","ମୋଟ ଫଳାଫଳ 4ଟି (HH, HT, TH, TT), ଅନୁକୂଳ 1ଟି (HH) ⇒ 1/4।"],
+    ["SSC Education","ମୁଦ୍ରା (Coins)","ଦୁଇଟି ମୁଦ୍ରାକୁ ଟସ୍ କଲେ ଅନ୍ତତଃ ଗୋଟିଏ ହେଡ୍ ପଡ଼ିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","3/4","1 - P(କୌଣସି ହେଡ୍ ନାହିଁ) = 1 - 1/4 = 3/4।"],
+    ["SSC Education","ଲୁଡୁ ଗୋଟି (Dice)","ଗୋଟିଏ ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଯୁଗ୍ମ ସଂଖ୍ୟା ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/2","ଯୁଗ୍ମ ସଂଖ୍ୟା: 2, 4, 6 (3ଟି)। ମୋଟ 6ଟି ⇒ 3/6 = 1/2।"],
+    ["SSC Education","ଲୁଡୁ ଗୋଟି (Dice)","ଗୋଟିଏ ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ 4 ଠାରୁ ବଡ଼ ସଂଖ୍ୟା ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/3","4 ଠାରୁ ବଡ଼ ସଂଖ୍ୟା: 5 ଓ 6 (2ଟି) ⇒ 2/6 = 1/3।"],
+    ["SSC Education","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଯୋଗଫଳ 7 ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/6","ଯୋଗଫଳ 7 ପାଇଁ 6ଟି ଯୋଡ଼ି ଅଛି। ମୋଟ 36ଟି ⇒ 6/36 = 1/6।"],
+    ["SSC Education","ତାସ୍ (Cards)","52ଟି ତାସ୍‌ରୁ ଗୋଟିଏ ତାସ୍ ବାଛିଲେ ତାହା ରାଜା (King) ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/13","ମୋଟ 4ଟି ରାଜା ଅଛନ୍ତି ⇒ 4/52 = 1/13।"],
+    ["SSC Education","ତାସ୍ (Cards)","52ଟି ତାସ୍‌ରୁ ଗୋଟିଏ ତାସ୍ ବାଛିଲେ ତାହା ଲାଲ୍ ତାସ୍ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/2","ମୋଟ 26ଟି ଲାଲ୍ ତାସ୍ ଅଛନ୍ତି ⇒ 26/52 = 1/2।"],
+    ["SSC Education","ତାସ୍ (Cards)","52ଟି ତାସ୍‌ରୁ ଗୋଟିଏ ତାସ୍ ବାଛିଲେ ତାହା ଫେସ୍ କାର୍ଡ (J, Q, K) ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","3/13","ମୋଟ 12ଟି ଫେସ୍ କାର୍ଡ (4 × 3) ⇒ 12/52 = 3/13।"],
+    ["SSC Education","ସାଧାରଣ ଘଟଣା","ଯଦି P(A) = 0.35 ହୁଏ, ତେବେ P(A ନୁହେଁ) କେତେ?","—","0.65","P(A ନୁହେଁ) = 1 - 0.35 = 0.65।"],
+    ["SSC Education","ସାଧାରଣ ଘଟଣା","A ଓ B ସ୍ୱାଧୀନ ଘଟଣା (independent) ଏବଂ P(A) = 0.3, P(B) = 0.4 ହେଲେ P(A ଓ B) କେତେ?","—","0.12","P(A ଓ B) = P(A) × P(B) = 0.3 × 0.4 = 0.12।"],
+    ["SSC Education","ସାଧାରଣ ଘଟଣା","A ଓ B ପରସ୍ପର ଅସଂଯୁକ୍ତ ଘଟଣା ଏବଂ P(A) = 0.2, P(B) = 0.5 ହେଲେ P(A କିମ୍ବା B) କେତେ?","—","0.7","P(A କିମ୍ବା B) = 0.2 + 0.5 = 0.7।"],
+    ["SSC Education","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 3ଟି ଲାଲ୍ ଓ 2ଟି ନୀଳ ବଲ୍ ଅଛି। ଗୋଟିଏ ବଲ୍ ବାଛିଲେ ତାହା ନୀଳ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","2/5","2ଟି ନୀଳ / ମୋଟ 5ଟି = 2/5।"],
+    ["SSC Education","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 4ଟି ଲାଲ୍ ଓ 6ଟି ସବୁଜ ବଲ୍ ଅଛି। ପ୍ରତିସ୍ଥାପନ ସହିତ (with replacement) 2ଟି ବଲ୍ ବାଛିଲେ ଉଭୟ ଲାଲ୍ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","4/25","(4/10) × (4/10) = 16/100 = 4/25।"],
+    ["SSC Education","ସାଧାରଣ ଘଟଣା","ଗୋଟିଏ ନିଶ୍ଚିତ ଘଟଣା (sure event) ର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1","ନିଶ୍ଚିତ ଘଟଣାର ସମ୍ଭାବ୍ୟତା ସର୍ବଦା 1।"],
+    ["TrickySSC","ଲୁଡୁ ଗୋଟି (Dice)","ଗୋଟିଏ ଲୁଡୁ ଗୋଟିରେ ମୌଳିକ ସଂଖ୍ୟା (prime number) ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/2","ମୌଳିକ ସଂଖ୍ୟା: 2, 3, 5 (3ଟି) ⇒ 3/6 = 1/2।"],
+    ["TrickySSC","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଯୋଗଫଳ 8 ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","5/36","ଅନୁକୂଳ ଯୋଡ଼ି: (2,6), (3,5), (4,4), (5,3), (6,2) = 5ଟି ⇒ 5/36।"],
+    ["TrickySSC","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 4ଟି ଲାଲ୍ ଓ 6ଟି ନୀଳ ବଲ୍ ଅଛି। ବିନା ପ୍ରତିସ୍ଥାପନରେ 2ଟି ବାଛିଲେ ଉଭୟ ଲାଲ୍ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","2/15","(4/10) × (3/9) = 12/90 = 2/15।"],
+    ["TrickySSC","ତାସ୍ (Cards)","52ଟି ତାସ୍‌ରୁ ଗୋଟିଏ ତାସ୍ ବାଛିଲେ ତାହା ରାଜା (King) କିମ୍ବା ହାର୍ଟ (Heart) ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","4/13","4/52 + 13/52 - 1/52 = 16/52 = 4/13।"],
+    ["TrickySSC","ମୁଦ୍ରା (Coins)","ତିନୋଟି ମୁଦ୍ରା ଟସ୍ କଲେ ଠିକ୍ 2ଟି ହେଡ୍ ପଡ଼ିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","3/8","ଅନୁକୂଳ ଫଳାଫଳ: HHT, HTH, THH (3ଟି), ମୋଟ 8ଟି ⇒ 3/8।"],
+    ["TrickySSC","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଉଭୟରେ ସମାନ ସଂଖ୍ୟା (doublet) ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/6","(1,1) ରୁ (6,6) = 6ଟି ⇒ 6/36 = 1/6।"],
+    ["TrickySSC","ସାଧାରଣ ଘଟଣା","ଗୋଟିଏ ଅଧିବର୍ଷରେ (Leap Year) 53ଟି ରବିବାର ପଡ଼ିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","2/7","ଅଧିବର୍ଷରେ 52 ସପ୍ତାହ + 2ଟି ଅତିରିକ୍ତ ଦିନ ଥାଏ। 7ଟି ସମ୍ଭାବ୍ୟ ଯୋଡ଼ିରୁ 2ଟିରେ ରବିବାର ଥାଏ ⇒ 2/7।"],
+    ["TrickySSC","ମୁଦ୍ରା (Coins)","ଦୁଇଟି ମୁଦ୍ରା ଟସ୍ କଲେ ଅନ୍ତତଃ ଗୋଟିଏ ଟେଲ୍ (Tail) ପଡ଼ିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","3/4","1 - P(କୌଣସି ଟେଲ୍ ନାହିଁ) = 1 - 1/4 = 3/4।"],
+    ["TrickySSC","ତାସ୍ (Cards)","52ଟି ତାସ୍‌ରୁ ଗୋଟିଏ ତାସ୍ ବାଛିଲେ ତାହା ଲାଲ୍ ଟେକ୍କା (Red Ace) ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/26","2ଟି ଲାଲ୍ ଟେକ୍କା (ହାର୍ଟ ଓ ଡାଇମଣ୍ଡ) ⇒ 2/52 = 1/26।"],
+    ["TrickySSC","ବଲ୍ ଓ ମାର୍ବଲ୍","ଗୋଟିଏ ଥଳିରେ 5ଟି ଲାଲ୍ ଓ 3ଟି ସବୁଜ ବଲ୍ ଅଛି। ଗୋଟିଏ ବଲ୍ ବାଛିଲେ ତାହା ସବୁଜ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","3/8","3ଟି ସବୁଜ / ମୋଟ 8ଟି = 3/8।"],
+    ["TrickySSC","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଯୋଗଫଳ 10 କିମ୍ବା ତା'ଠାରୁ ଅଧିକ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/6","ଯୋଗଫଳ 10, 11, 12 ପାଇଁ ମୋଟ 6ଟି ଯୋଡ଼ି ଅଛି ⇒ 6/36 = 1/6।"],
+    ["Abhas Saini Maths","ସଂଖ୍ୟା ଓ ସେଟ୍","ପ୍ରଥମ 80ଟି ସ୍ୱାଭାବିକ ସଂଖ୍ୟାରୁ ଗୋଟିଏ ବାଛିଲେ ତାହା ପୂର୍ଣ୍ଣବର୍ଗ କିମ୍ବା 7 ଦ୍ୱାରା ବିଭାଜ୍ୟ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","9/40","ପୂର୍ଣ୍ଣବର୍ଗ: 8ଟି, 7 ଦ୍ୱାରା ବିଭାଜ୍ୟ: 11ଟି, ଉଭୟ (49): 1ଟି। ମୋଟ = 8+11-1 = 18 ⇒ 18/80 = 9/40।"],
+    ["Abhas Saini Maths","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଯୋଗଫଳ 8 ଠାରୁ ବଡ଼ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","5/18","ଯୋଗଫଳ 9, 10, 11, 12 ପାଇଁ 4+3+2+1 = 10ଟି ଫଳାଫଳ ⇒ 10/36 = 5/18।"],
+    ["Abhas Saini Maths","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟି ଫୋପଡ଼ିଲେ ଯୋଗଫଳ 7 ଠାରୁ ବଡ଼ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","5/12","ଯୋଗଫଳ 8, 9, 10, 11, 12 ପାଇଁ 5+4+3+2+1 = 15ଟି ଫଳାଫଳ ⇒ 15/36 = 5/12।"],
+    ["Abhas Saini Maths","ସାଧାରଣ ଘଟଣା","ଦୁଇଟି ପରସ୍ପର ଅସଂଯୁକ୍ତ ଘଟଣା ପାଇଁ P(A) = 0.6 ଓ P(B) = 0.3 ହେଲେ, A କିମ୍ବା B କୌଣସିଟି ନଘଟିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","0.1","P(A କିମ୍ବା B) = 0.6 + 0.3 = 0.9 ⇒ P(କୌଣସିଟି ନୁହେଁ) = 1 - 0.9 = 0.1।"],
+    ["Abhas Saini Maths","ବଲ୍ ଓ ମାର୍ବଲ୍","ବାକ୍ସ Aରେ 5 ଲାଲ୍ ଓ 4 ଧଳା; ବାକ୍ସ Bରେ 3 ଲାଲ୍ ଓ 6 ଧଳା ବଲ୍ ଅଛି। ପ୍ରତ୍ୟେକରୁ ଗୋଟିଏ ବାଛିଲେ ଉଭୟ ସମାନ ରଙ୍ଗର ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","13/27","(5/9)(3/9) + (4/9)(6/9) = 15/81 + 24/81 = 39/81 = 13/27।"],
+    ["Abhas Saini Maths","ଲୁଡୁ ଗୋଟି (Dice)","ଦୁଇଟି ଲୁଡୁ ଗୋଟିରେ ଉଭୟ ଅଯୁଗ୍ମ ସଂଖ୍ୟା ଆସିଥିବା ଜଣାଅଛି। ତେବେ ଯୋଗଫଳ 8 ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","2/9","ଅଯୁଗ୍ମ ଯୋଡ଼ି = 3 × 3 = 9ଟି। ଯୋଗଫଳ 8 ପାଇଁ (3,5) ଓ (5,3) = 2ଟି ⇒ 2/9।"],
+    ["Abhas Saini Maths","ସାଧାରଣ ଘଟଣା","ଗୋଟିଏ ସପ୍ତାହରେ 5ଟି କାର ଦୁର୍ଘଟଣା ଘଟିଲା। ସବୁଗୁଡ଼ିକ ସପ୍ତାହର ଗୋଟିଏ ଦିନରେ ଘଟିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/7^4 (1/2401)","ମୋଟ ଉପାୟ = 7^5। ଗୋଟିଏ ଦିନରେ ସବୁ = 7 ଉପାୟ ⇒ 7/7^5 = 1/7^4।"],
+    ["Abhas Saini Maths","ସଂଖ୍ୟା ଓ ସେଟ୍","60 ଜଣ ଛାତ୍ରଙ୍କ ମଧ୍ୟରୁ 40 ଜଣ ଫିଜିକ୍ସ, 17 ବାୟୋଲୋଜି, 20 କେମିଷ୍ଟ୍ରି ଓ 5 ଜଣ ତିନୋଟିଯାକ ବିଷୟ ନିଅନ୍ତି। କେବଳ ଗୋଟିଏ ବିଷୟ ନେଇଥିବା ଛାତ୍ରଙ୍କ ସମ୍ଭାବ୍ୟତା କେତେ?","—","4/5 (80%)","40+17+20 = 77। 77-60 = 17। ଠିକ୍ 2ଟି = 17-10 = 7। କେବଳ 1ଟି = 60-5-7 = 48 ⇒ 48/60 = 4/5।"],
+    ["Abhas Saini Maths","ଲୁଡୁ ଗୋଟି (Dice)","ଗୋଟିଏ ଲୁଡୁ ଗୋଟି 2ଥର ଓ ମୁଦ୍ରା 3ଥର ଫୋପଡ଼ା ଗଲା। ପ୍ରତିଥର 5 ଓ ପ୍ରତିଥର ହେଡ୍ ଆସିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/288","(1/6 × 1/6) × (1/2 × 1/2 × 1/2) = 1/36 × 1/8 = 1/288।"],
+    ["Abhas Saini Maths","ସାଧାରଣ ଘଟଣା","A 7 ଥରରୁ 5 ଥର ସତ୍ୟ କହେ ଓ B 9 ଥରରୁ 8 ଥର ସତ୍ୟ କହେ। ଉଭୟ ପରସ୍ପରର ବିରୋଧୀ କଥା କହିବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","1/3","(5/7)(1/9) + (2/7)(8/9) = 5/63 + 16/63 = 21/63 = 1/3।"],
+    ["Abhas Saini Maths","ସାଧାରଣ ଘଟଣା","A, B ଓ C ଗୋଟିଏ ପ୍ରଶ୍ନ ସମାଧାନ କରିବାର ସମ୍ଭାବ୍ୟତା ଯଥାକ୍ରମେ 3/7, 5/9 ଓ 1/5 ହେଲେ, ପ୍ରଶ୍ନଟି ସମାଧାନ ହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","251/315","1 - (4/7)(4/9)(4/5) = 1 - 64/315 = 251/315।"],
+    ["Abhas Saini Maths","ସଂଖ୍ୟା ଓ ସେଟ୍","1 ରୁ 120 ମଧ୍ୟରୁ ଗୋଟିଏ ସଂଖ୍ୟା ବାଛିଲେ ତାହା 6 କିମ୍ବା 8 ଦ୍ୱାରା ବିଭାଜ୍ୟ କିନ୍ତୁ 24 ଦ୍ୱାରା ବିଭାଜ୍ୟ ନହେବାର ସମ୍ଭାବ୍ୟତା କେତେ?","—","25/120 (5/24)","6 ଦ୍ୱାରା: 20, 8 ଦ୍ୱାରା: 15, 24 ଦ୍ୱାରା: 5। ଅନୁକୂଳ = (20-5)+(15-5) = 25 ⇒ 25/120।"]
   ];
 
   let allQuestions = [];
@@ -367,16 +372,16 @@
   }
 
   function getCorrectOptionNum(ansStr) {
-    const m = ansStr.match(/Option\s*(\d+)/i);
+    const m = ansStr.match(/(\d+)\s*\)/);
     return m ? m[1] : null;
   }
 
   function buildAutoOptions(correctRaw, answerPool) {
-    const cleanCorrect = correctRaw.replace(/\(Option\s*\d+\)/i, "").trim();
+    const cleanCorrect = correctRaw.replace(/\(.*\)/g, "").trim();
     const distractorSet = new Set();
     const candidates = shuffle(
       answerPool
-        .map(a => a.replace(/\(Option\s*\d+\)/i, "").trim())
+        .map(a => a.replace(/\(.*\)/g, "").trim())
         .filter(a => a && a.toLowerCase() !== cleanCorrect.toLowerCase())
     );
     for (const ans of candidates) {
@@ -461,22 +466,22 @@
   function renderQuestion() {
     const total = quizQuestions.length;
     const q = quizQuestions[currentIndex];
-    const letters = ["A", "B", "C", "D"];
+    const letters = ["କ", "ଖ", "ଗ", "ଘ"];
 
-    $("qCounterText").textContent = `Question ${currentIndex + 1} of ${total}`;
-    $("scorePill").textContent = `★ Score: ${score}`;
+    $("qCounterText").textContent = `ପ୍ରଶ୍ନ ${currentIndex + 1} / ${total}`;
+    $("scorePill").textContent = `★ ସ୍କୋର: ${score}`;
     $("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
     $("topicChip").textContent = q.topic;
     $("sourceChip").textContent = q.source;
-    $("typeChip").textContent = q.isAutoOptions ? "MCQ (Auto Options)" : "MCQ (Sheet Options)";
+    $("typeChip").textContent = q.isAutoOptions ? "MCQ (ସ୍ୱୟଂଚାଳିତ ବିକଳ୍ପ)" : "MCQ (ସିଟ୍ ବିକଳ୍ପ)";
     $("typeChip").className = q.isAutoOptions ? "meta-chip auto" : "meta-chip";
     $("questionText").textContent = q.question;
 
     $("optionsList").innerHTML = "";
     $("solutionBox").style.display = "none";
     $("nextBtn").disabled = true;
-    $("nextBtn").textContent = currentIndex === total - 1 ? "Finish Quiz ✓" : "Next Question →";
-    $("hintText").textContent = "Select an option to continue";
+    $("nextBtn").textContent = currentIndex === total - 1 ? "ଫଳାଫଳ ଦେଖନ୍ତୁ ✓" : "ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ →";
+    $("hintText").textContent = "ଆଗକୁ ବଢ଼ିବା ପାଇଁ ଗୋଟିଏ ବିକଳ୍ପ ଚୟନ କରନ୍ତୁ";
 
     const shuffledOptions = shuffle(q.options);
     shuffledOptions.forEach((opt, idx) => {
@@ -492,11 +497,11 @@
         });
         if (isRight) {
           score++;
-          $("scorePill").textContent = `★ Score: ${score}`;
-          $("hintText").textContent = "Nice! Correct answer.";
+          $("scorePill").textContent = `★ ସ୍କୋର: ${score}`;
+          $("hintText").textContent = "ବଢ଼ିଆ! ସଠିକ୍ ଉତ୍ତର।";
         } else {
           btn.classList.add("wrong");
-          $("hintText").textContent = "Review the shortcut below.";
+          $("hintText").textContent = "ତଳେ ଥିବା ସମାଧାନ ଦେଖନ୍ତୁ।";
         }
         historyLog.push({ question: q.question, correct: q.correctRaw, isRight });
         $("correctAnsText").textContent = q.correctRaw;
@@ -518,20 +523,20 @@
     $("statCorrect").textContent = score;
     $("statWrong").textContent = total - score;
     $("statTime").textContent = formatTime(elapsedSec);
-    $("resultSub").textContent = `You answered ${score} out of ${total} probability questions correctly.`;
+    $("resultSub").textContent = `ଆପଣ ${total}ଟି ପ୍ରଶ୍ନରୁ ${score}ଟିର ସଠିକ୍ ଉତ୍ତର ଦେଇଛନ୍ତି।`;
 
-    if (pct >= 85) $("resultHeadline").textContent = "Outstanding Work! 🏆";
-    else if (pct >= 60) $("resultHeadline").textContent = "Solid Performance! 💪";
-    else $("resultHeadline").textContent = "Good Practice! Keep Going 🚀";
+    if (pct >= 85) $("resultHeadline").textContent = "ଅତି ଚମତ୍କାର ପ୍ରଦର୍ଶନ! 🏆";
+    else if (pct >= 60) $("resultHeadline").textContent = "ଭଲ ପ୍ରୟାସ! 💪";
+    else $("resultHeadline").textContent = "ଅଭ୍ୟାସ ଜାରି ରଖନ୍ତୁ! 🚀";
 
     $("reviewList").innerHTML = "";
     $("reviewList").style.display = "none";
-    $("toggleReviewBtn").textContent = "Show Answer Review";
+    $("toggleReviewBtn").textContent = "ଉତ୍ତର ସମୀକ୍ଷା ଦେଖନ୍ତୁ";
 
     historyLog.forEach((item, i) => {
       const div = document.createElement("div");
       div.className = `review-item ${item.isRight ? "ok" : "bad"}`;
-      div.innerHTML = `<div class="review-q">${i + 1}. ${item.question}</div><div class="review-a">${item.isRight ? "✓ Correct" : "✕ Missed"} &bull; Answer: <strong>${item.correct}</strong></div>`;
+      div.innerHTML = `<div class="review-q">${i + 1}. ${item.question}</div><div class="review-a">${item.isRight ? "✓ ସଠିକ୍" : "✕ ଭୁଲ୍"} &bull; ଉତ୍ତର: <strong>${item.correct}</strong></div>`;
       $("reviewList").appendChild(div);
     });
 
@@ -550,7 +555,7 @@
     const list = $("reviewList");
     const isHidden = list.style.display === "none";
     list.style.display = isHidden ? "grid" : "none";
-    $("toggleReviewBtn").textContent = isHidden ? "Hide Answer Review" : "Show Answer Review";
+    $("toggleReviewBtn").textContent = isHidden ? "ସମୀକ୍ଷା ଲୁଚାନ୍ତୁ" : "ଉତ୍ତର ସମୀକ୍ଷା ଦେଖନ୍ତୁ";
   });
 
   initBank();
